@@ -1,0 +1,40 @@
+@model ProdutoVM
+@{
+    ViewData["Title"] = "Excluir Produto";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Menu = "Produtos";
+}
+
+<div class="admin-page-header">
+    <h1 class="admin-titulo" style="color:#ff4444">🗑️ Excluir Produto</h1>
+    <a asp-action="Index" class="btn btn-outline">← Voltar</a>
+</div>
+
+<div class="admin-card" style="max-width:500px;border:1px solid rgba(255,68,68,0.3)">
+    <div style="background:rgba(255,68,68,0.1);border:1px solid rgba(255,68,68,0.3);border-radius:var(--radius);padding:1rem;margin-bottom:1.5rem">
+        <strong style="color:#ff4444">⚠️ Atenção!</strong>
+        <p style="color:var(--texto-muted);margin-top:.5rem">Você está prestes a excluir <strong style="color:var(--texto)">@Model.Nome</strong>. Esta ação não pode ser desfeita.</p>
+    </div>
+
+    <div style="display:flex;gap:1.5rem;align-items:flex-start;margin-bottom:1.5rem">
+        @if (!string.IsNullOrEmpty(Model.FotoUrl))
+        {
+            <img src="@Model.FotoUrl" style="width:80px;height:80px;object-fit:cover;border-radius:var(--radius);border:1px solid var(--borda)" />
+        }
+        <div>
+            <p><strong>ID:</strong> @Model.Id</p>
+            <p><strong>Nome:</strong> @Model.Nome</p>
+            <p><strong>Categoria:</strong> @Model.CategoriaNome</p>
+            <p><strong>Estoque:</strong> @Model.Qtde unidades</p>
+            <p><strong>Preço:</strong> R$ @Model.ValorVenda.ToString("N2")</p>
+        </div>
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div style="display:flex;gap:1rem">
+            <button type="submit" class="btn btn-perigo" onclick="return confirm('Confirmar exclusão de @Model.Nome?')">🗑️ Confirmar Exclusão</button>
+            <a asp-action="Index" class="btn btn-outline">Cancelar</a>
+        </div>
+    </form>
+</div>

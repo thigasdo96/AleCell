@@ -1,0 +1,61 @@
+@model List<CategoriaVM>
+@{
+    ViewData["Title"] = "Categorias";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Menu = "Categorias";
+}
+
+<div class="admin-page-header">
+    <h1 class="admin-titulo">🏷️ Categorias</h1>
+    <a asp-action="Create" class="btn">+ Nova Categoria</a>
+</div>
+
+@if (Model.Any())
+{
+    <div class="admin-card">
+        <table class="tabela">
+            <thead>
+                <tr><th>ID</th><th>Foto</th><th>Nome</th><th>Cor</th><th>Ações</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var cat in Model)
+                {
+                    <tr>
+                        <td>@cat.Id</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(cat.FotoUrl))
+                            {
+                                <img src="@cat.FotoUrl" alt="@cat.Nome" style="width:50px;height:50px;object-fit:cover;border-radius:var(--radius)" />
+                            }
+                            else
+                            {
+                                <div style="width:50px;height:50px;background:var(--fundo-card);border-radius:var(--radius);display:flex;align-items:center;justify-content:center">🏷️</div>
+                            }
+                        </td>
+                        <td><strong>@cat.Nome</strong></td>
+                        <td>
+                            <div style="display:flex;align-items:center;gap:.5rem">
+                                <div style="width:20px;height:20px;border-radius:3px;background:@cat.Cor;border:1px solid var(--borda)"></div>
+                                <small style="color:var(--texto-muted)">@cat.Cor</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div style="display:flex;gap:.5rem">
+                                <a asp-action="Edit" asp-route-id="@cat.Id" class="btn" style="padding:.3rem .7rem;font-size:.85rem">✏️</a>
+                                <a asp-action="Delete" asp-route-id="@cat.Id" class="btn btn-perigo" style="padding:.3rem .7rem;font-size:.85rem">🗑️</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <p style="color:var(--texto-muted);font-size:.85rem;margin-top:1rem">Total: @Model.Count categoria(s)</p>
+    </div>
+}
+else
+{
+    <div class="empty-state">
+        <p>🏷️ Nenhuma categoria cadastrada.</p>
+        <a asp-action="Create" class="btn">+ Cadastrar Primeira Categoria</a>
+    </div>
+}

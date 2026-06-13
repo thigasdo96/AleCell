@@ -1,0 +1,90 @@
+@{
+    ViewData["Title"] = "Conserto de Celulares";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="container">
+    <div class="page-header">
+        <h1 class="page-titulo">🔧 Conserto de Celulares</h1>
+        <p class="page-desc">Especialistas em Apple e Xiaomi — orçamento sem compromisso</p>
+    </div>
+
+    <div class="servicos-grid">
+        <div class="servico-card">
+            <div class="servico-icon">📱</div>
+            <h3>Troca de Tela</h3>
+            <p>Telas originais para iPhone e Xiaomi. Garantia de 6 meses na peça e serviço.</p>
+            <div class="servico-preco">A partir de <strong>R$ 299,00</strong></div>
+        </div>
+        <div class="servico-card">
+            <div class="servico-icon">🔋</div>
+            <h3>Substituição de Bateria</h3>
+            <p>Baterias homologadas com capacidade original garantida. Baterias deficientes trocadas em 30 minutos.</p>
+            <div class="servico-preco">A partir de <strong>R$ 149,00</strong></div>
+        </div>
+        <div class="servico-card">
+            <div class="servico-icon">📷</div>
+            <h3>Reparo de Câmera</h3>
+            <p>Câmera embaçada, preta ou com defeito? Consertamos módulos frontais e traseiros.</p>
+            <div class="servico-preco">A partir de <strong>R$ 199,00</strong></div>
+        </div>
+        <div class="servico-card">
+            <div class="servico-icon">🔌</div>
+            <h3>Conector de Carga</h3>
+            <p>Carregamento instável ou sem carga? Trocamos o conector USB-C ou Lightning.</p>
+            <div class="servico-preco">A partir de <strong>R$ 129,00</strong></div>
+        </div>
+        <div class="servico-card">
+            <div class="servico-icon">💧</div>
+            <h3>Danos por Água</h3>
+            <p>Limpeza e recuperação de placas e componentes molhados com ultrassom profissional.</p>
+            <div class="servico-preco">A partir de <strong>R$ 249,00</strong></div>
+        </div>
+        <div class="servico-card">
+            <div class="servico-icon">🔓</div>
+            <h3>Desbloqueio & Formatação</h3>
+            <p>Desbloqueio de operadora, reset de fábrica, recuperação de acesso e atualização de software.</p>
+            <div class="servico-preco">A partir de <strong>R$ 99,00</strong></div>
+        </div>
+    </div>
+
+    <div class="conserto-cta">
+        <h2 class="section-titulo">Precisa de Orçamento?</h2>
+        <p>Entre em contato e receba um diagnóstico gratuito do seu aparelho.</p>
+        <div class="hero-botoes">
+            <a href="https://wa.me/5511999998888" target="_blank" class="btn btn-amarelo">💬 WhatsApp</a>
+            <a asp-controller="Home" asp-action="Mapa" class="btn btn-outline">📍 Nossa Loja</a>
+        </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-section">
+        <h2 class="section-titulo">Perguntas Frequentes</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-pergunta" onclick="toggleFaq(this)">
+                    Quanto tempo leva o conserto? <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-resposta">
+                    <p>A maioria dos consertos é concluída no mesmo dia. Trocas de tela e bateria costumam levar de 30 minutos a 2 horas. Danos mais complexos podem levar até 3 dias úteis.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-pergunta" onclick="toggleFaq(this)">
+                    O orçamento é gratuito? <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-resposta">
+                    <p>Sim! O diagnóstico e o orçamento são totalmente gratuitos e sem compromisso. Você decide se quer prosseguir com o reparo.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-pergunta" onclick="toggleFaq(this)">
+                    Quais marcas são atendidas? <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-resposta">
+                    <p>Somos especializados em Apple (todas as linhas de iPhone) e Xiaomi (Redmi, POCO, Mi Series). Também atendemos outras marcas mediante consulta.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,78 @@
+@model List<ProdutoDto>
+@{
+    ViewData["Title"] = "Catálogo de Produtos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="container">
+    <div class="page-header">
+        <h1 class="page-titulo">📱 Catálogo</h1>
+        <p class="page-desc">Encontre o celular perfeito para você</p>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filtros-bar">
+        <a asp-controller="Home" asp-action="Catalogo"
+           class="filtro-btn @(ViewBag.CategoriaSelecionada == 0 ? "ativo" : "")">Todos</a>
+        @foreach (var cat in (List<CategoriaDto>)ViewBag.Categorias)
+        {
+            <a asp-controller="Home" asp-action="Catalogo" asp-route-categoriaId="@cat.Id"
+               class="filtro-btn @(ViewBag.CategoriaSelecionada == cat.Id ? "ativo" : "")"
+               style="@(ViewBag.CategoriaSelecionada == cat.Id ? $"border-color:{cat.Cor};color:{cat.Cor}" : "")">
+                @cat.Nome
+            </a>
+        }
+    </div>
+
+    <p class="catalogo-count">@Model.Count produto(s) encontrado(s)</p>
+
+    @if (Model.Any())
+    {
+        <div class="produtos-grid">
+            @foreach (var prod in Model)
+            {
+                <div class="produto-card">
+                    @if (!string.IsNullOrEmpty(prod.CategoriaNome))
+                    {
+                        <div class="produto-marca-badge" style="background:rgba(0,255,0,0.15);color:var(--verde-neon)">@prod.CategoriaNome</div>
+                    }
+                    @if (prod.Destaque)
+                    {
+                        <div class="produto-destaque-badge">⭐ Destaque</div>
+                    }
+                    @if (!string.IsNullOrEmpty(prod.Foto))
+                    {
+                        <img src="@prod.Foto" alt="@prod.Nome" class="produto-imagem" />
+                    }
+                    else
+                    {
+                        <div class="produto-imagem-placeholder">📱</div>
+                    }
+                    <div class="produto-info">
+                        <h3 class="produto-nome">@prod.Nome</h3>
+                        @if (!string.IsNullOrEmpty(prod.Descricao))
+                        {
+                            <p class="produto-desc">@(prod.Descricao.Length > 70 ? prod.Descricao.Substring(0, 70) + "..." : prod.Descricao)</p>
+                        }
+                        <div class="produto-preco">
+                            <span class="preco-atual">R$ @prod.ValorVenda.ToString("N2")</span>
+                        </div>
+                        <div class="produto-estoque @(prod.Qtde > 0 ? "em-estoque" : "sem-estoque")">
+                            @(prod.Qtde > 0 ? $"✅ {prod.Qtde} em estoque" : "❌ Sem estoque")
+                        </div>
+                        <div class="produto-acoes">
+                            <a asp-controller="Home" asp-action="Produto" asp-route-id="@prod.Id" class="btn">Ver Detalhes</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <p>📦 Nenhum produto encontrado nessa categoria.</p>
+            <a asp-controller="Home" asp-action="Catalogo" class="btn">Ver Todos</a>
+        </div>
+    }
+</section>

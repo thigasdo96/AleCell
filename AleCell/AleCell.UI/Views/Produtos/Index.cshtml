@@ -1,0 +1,67 @@
+@model List<ProdutoVM>
+@{
+    ViewData["Title"] = "Produtos";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Menu = "Produtos";
+}
+
+<div class="admin-page-header">
+    <h1 class="admin-titulo">📱 Produtos</h1>
+    <a asp-action="Create" class="btn">+ Novo Produto</a>
+</div>
+
+@if (Model.Any())
+{
+    <div class="admin-card">
+        <table class="tabela">
+            <thead>
+                <tr><th>ID</th><th>Foto</th><th>Nome</th><th>Categoria</th><th>Estoque</th><th>Venda</th><th>Dest.</th><th>Ações</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td>@p.Id</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(p.FotoUrl))
+                            {
+                                <img src="@p.FotoUrl" alt="@p.Nome" style="width:50px;height:50px;object-fit:cover;border-radius:var(--radius)" />
+                            }
+                            else
+                            {
+                                <div style="width:50px;height:50px;background:var(--fundo-card);border-radius:var(--radius);display:flex;align-items:center;justify-content:center">📱</div>
+                            }
+                        </td>
+                        <td>
+                            <strong>@p.Nome</strong>
+                            @if (!string.IsNullOrEmpty(p.Descricao))
+                            {
+                                <br /><small style="color:var(--texto-muted)">@(p.Descricao.Length > 50 ? p.Descricao.Substring(0, 50) + "..." : p.Descricao)</small>
+                            }
+                        </td>
+                        <td>@p.CategoriaNome</td>
+                        <td>
+                            <span style="color:@(p.Qtde > 5 ? "var(--verde-neon)" : p.Qtde > 0 ? "var(--amarelo)" : "#ff4444");font-weight:600">@p.Qtde</span>
+                        </td>
+                        <td><strong>R$ @p.ValorVenda.ToString("N2")</strong></td>
+                        <td style="text-align:center">@(p.Destaque ? "⭐" : "—")</td>
+                        <td>
+                            <div style="display:flex;gap:.5rem">
+                                <a asp-action="Edit" asp-route-id="@p.Id" class="btn" style="padding:.3rem .7rem;font-size:.85rem">✏️</a>
+                                <a asp-action="Delete" asp-route-id="@p.Id" class="btn btn-perigo" style="padding:.3rem .7rem;font-size:.85rem">🗑️</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <p style="color:var(--texto-muted);font-size:.85rem;margin-top:1rem">Total: @Model.Count produto(s)</p>
+    </div>
+}
+else
+{
+    <div class="empty-state">
+        <p>📱 Nenhum produto cadastrado.</p>
+        <a asp-action="Create" class="btn">+ Cadastrar Primeiro Produto</a>
+    </div>
+}

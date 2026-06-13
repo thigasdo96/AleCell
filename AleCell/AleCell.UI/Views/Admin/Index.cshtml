@@ -1,0 +1,108 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Menu = "Dashboard";
+}
+
+<div class="admin-page-header">
+    <h1 class="admin-titulo">📊 Dashboard</h1>
+    <p class="admin-subtitulo">Visão geral da AleCell</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">📱</div>
+        <div class="stat-valor" id="statProdutos">—</div>
+        <div class="stat-label">Produtos Cadastrados</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">🏷️</div>
+        <div class="stat-valor" id="statCategorias">—</div>
+        <div class="stat-label">Categorias</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-valor" id="statDestaques">—</div>
+        <div class="stat-label">Em Destaque</div>
+    </div>
+    <div class="stat-card stat-receita">
+        <div class="stat-icon">📦</div>
+        <div class="stat-valor" id="statEstoque">—</div>
+        <div class="stat-label">Total em Estoque</div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="admin-card">
+        <div class="admin-card-header">
+            <h3>📱 Últimos Produtos</h3>
+            <a asp-controller="Produtos" asp-action="Index" class="btn" style="padding:.4rem .8rem;font-size:.85rem">Ver Todos</a>
+        </div>
+        <table class="tabela" id="tabelaProdutos">
+            <thead><tr><th>Produto</th><th>Categoria</th><th>Estoque</th><th>Preço</th></tr></thead>
+            <tbody><tr><td colspan="4" style="text-align:center;color:var(--texto-muted)">Carregando...</td></tr></tbody>
+        </table>
+    </div>
+
+    <div class="admin-card">
+        <div class="admin-card-header">
+            <h3>⚠️ Estoque Baixo</h3>
+            <a asp-controller="Produtos" asp-action="Index" class="btn btn-amarelo" style="padding:.4rem .8rem;font-size:.85rem">Gerenciar</a>
+        </div>
+        <table class="tabela" id="tabelaEstoqueBaixo">
+            <thead><tr><th>Produto</th><th>Estoque</th><th>Ação</th></tr></thead>
+            <tbody><tr><td colspan="3" style="text-align:center;color:var(--texto-muted)">Carregando...</td></tr></tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+async function carregarDashboard() {
+    try {
+        const [produtos, categorias] = await Promise.all([
+            fetch('/api/produtos', { headers: getHeaders() }).then(r => r.json()),
+            fetch('/api/categorias', { headers: getHeaders() }).then(r => r.json())
+        ]);
+
+        // Stats
+        document.getElementById('statProdutos').textContent = produtos.length;
+        document.getElementById('statCategorias').textContent = categorias.length;
+        document.getElementById('statDestaques').textContent = produtos.filter(p => p.destaque).length;
+        document.getElementById('statEstoque').textContent = produtos.reduce((s, p) => s + p.qtde, 0);
+
+        // Tabela produtos
+        const tbody = document.querySelector('#tabelaProdutos tbody');
+        tbody.innerHTML = produtos.slice(0, 5).map(p => `
+            <tr>
+                <td><strong>${p.nome}</strong></td>
+                <td>${p.categoriaNome ?? '—'}</td>
+                <td><span style="color:${p.qtde > 0 ? 'var(--verde-neon)' : '#ff4444'}">${p.qtde}</span></td>
+                <td>R$ ${p.valorVenda.toFixed(2).replace('.', ',')}</td>
+            </tr>`).join('');
+
+        // Estoque baixo
+        const baixo = produtos.filter(p => p.qtde <= 5).sort((a, b) => a.qtde - b.qtde);
+        const tbodyBaixo = document.querySelector('#tabelaEstoqueBaixo tbody');
+        if (baixo.length === 0) {
+            tbodyBaixo.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--verde-neon)">✅ Estoque OK</td></tr>';
+        } else {
+            tbodyBaixo.innerHTML = baixo.slice(0, 5).map(p => `
+                <tr>
+                    <td>${p.nome}</td>
+                    <td style="color:var(--amarelo)"><strong>${p.qtde}</strong></td>
+                    <td><a href="/Produtos/Edit/${p.id}" class="btn" style="padding:.3rem .6rem;font-size:.8rem">Editar</a></td>
+                </tr>`).join('');
+        }
+    } catch(e) {
+        console.error('Erro no dashboard:', e);
+    }
+}
+
+function getHeaders() {
+    return {}; // A API pública de produtos não exige auth para leitura
+}
+
+carregarDashboard();
+</script>
+}

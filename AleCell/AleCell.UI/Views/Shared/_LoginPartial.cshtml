@@ -1,0 +1,43 @@
+@inject IAuthService AuthService
+@{
+    string foto = AuthService.GetUserFoto();
+    foto = string.IsNullOrEmpty(foto) ? "http://localhost:5058/img/usuarios/avatar.png" : foto;
+}
+
+@if (AuthService.IsAuthenticated())
+{
+    <div class="nav-user-menu">
+        <button class="nav-user-toggle" onclick="toggleUserMenu(this)">
+            <img src="@foto" class="nav-user-avatar" alt="avatar" />
+            <span class="nav-user-name">@AuthService.GetUserName().Split(' ')[0]</span>
+            <span class="nav-user-caret">▾</span>
+        </button>
+        <ul class="nav-user-dropdown">
+            @if (AuthService.GetUserPerfil() == "Administrador")
+            {
+                <li><a asp-controller="Admin" asp-action="Index">⚙️ Painel Admin</a></li>
+                <li><a asp-controller="Home" asp-action="Index">🏪 Ver Loja</a></li>
+                <li class="separator"></li>
+            }
+            <li><a href="#">👤 Meu Perfil</a></li>
+            <li><a asp-controller="Auth" asp-action="Logout">🚪 Sair</a></li>
+        </ul>
+    </div>
+}
+else
+{
+    <a asp-controller="Auth" asp-action="Login" class="btn-login">Login</a>
+    <a asp-controller="Auth" asp-action="Registro" class="btn-registro">Cadastrar</a>
+}
+
+<script>
+function toggleUserMenu(btn) {
+    btn.parentElement.classList.toggle('open');
+    document.addEventListener('click', function closeMenu(e) {
+        if (!btn.parentElement.contains(e.target)) {
+            btn.parentElement.classList.remove('open');
+            document.removeEventListener('click', closeMenu);
+        }
+    });
+}
+</script>

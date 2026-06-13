@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Nossa Loja";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="container">
+    <div class="page-header">
+        <h1 class="page-titulo">📍 Nossa Loja</h1>
+        <p class="page-desc">Venha nos visitar — estamos no coração de São Paulo</p>
+    </div>
+
+    <div class="mapa-grid">
+        <div class="mapa-info">
+            <div class="loja-info-card">
+                <h3>🏪 ALECELL</h3>
+                <div class="loja-detalhe"><span>📍</span><span>Rua das Tecnologias, 123<br />Bela Vista — São Paulo, SP<br />CEP: 01310-000</span></div>
+                <div class="loja-detalhe"><span>📞</span><span>(11) 9999-8888</span></div>
+                <div class="loja-detalhe"><span>✉️</span><span>contato@alecell.com.br</span></div>
+                <div class="loja-horarios">
+                    <h4>⏰ Horários de Funcionamento</h4>
+                    <div class="horario-linha"><span>Segunda a Sexta</span><span>09h às 18h</span></div>
+                    <div class="horario-linha"><span>Sábado</span><span>09h às 14h</span></div>
+                    <div class="horario-linha domingo"><span>Domingo</span><span>Fechado</span></div>
+                </div>
+                <a href="https://wa.me/5511999998888" target="_blank" class="btn btn-amarelo" style="margin-top:1.5rem;display:inline-block">
+                    💬 Falar pelo WhatsApp
+                </a>
+            </div>
+        </div>
+        <div class="mapa-embed">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1!2d-46.6546!3d-23.5646!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDMzJzUyLjYiUyA0NsKwMzknMTYuNiJX!5e0!3m2!1spt-BR!2sbr!4v1620000000000!5m2!1spt-BR!2sbr"
+                width="100%" height="450" style="border:0;border-radius:var(--radius-lg);filter:invert(0.9) hue-rotate(180deg);"
+                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            <p class="mapa-nota">⚠️ Substitua a URL do mapa pela chave real da Google Maps API em produção.</p>
+        </div>
+    </div>
+</section>

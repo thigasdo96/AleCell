@@ -1,0 +1,138 @@
+@model HomeVM
+@{
+    ViewData["Title"] = "Sua Loja de Celulares";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-titulo">ALECELL</h1>
+        <p class="hero-subtitulo">Os melhores celulares Apple e Xiaomi com os melhores preços</p>
+        <div class="hero-botoes">
+            <a asp-controller="Home" asp-action="Catalogo" asp-route-categoriaId="1" class="btn">🍎 Apple</a>
+            <a asp-controller="Home" asp-action="Catalogo" asp-route-categoriaId="2" class="btn btn-amarelo">📱 Xiaomi</a>
+            <a asp-controller="Home" asp-action="Catalogo" class="btn btn-outline">Ver Catálogo</a>
+        </div>
+    </div>
+    <div class="hero-badges">
+        <div class="badge-item"><span class="badge-icon">🚚</span><span>Frete Grátis</span></div>
+        <div class="badge-item"><span class="badge-icon">💳</span><span>até 12x parcelado</span></div>
+        <div class="badge-item"><span class="badge-icon">🔧</span><span>Assistência Técnica</span></div>
+        <div class="badge-item"><span class="badge-icon">🛡️</span><span>Garantia Oficial</span></div>
+    </div>
+</section>
+
+<!-- CATEGORIAS -->
+@if (Model.Categorias.Any())
+{
+    <section class="container">
+        <div class="marcas-section">
+            <h2 class="section-titulo">Escolha sua Marca</h2>
+            <div class="marcas-grid">
+                @foreach (var cat in Model.Categorias.Take(4))
+                {
+                    <a asp-controller="Home" asp-action="Catalogo" asp-route-categoriaId="@cat.Id" class="marca-card">
+                        @if (!string.IsNullOrEmpty(cat.Foto))
+                        {
+                            <img src="@cat.Foto" alt="@cat.Nome" class="marca-foto" />
+                        }
+                        else
+                        {
+                            <div class="marca-icon" style="background:@cat.Cor">📱</div>
+                        }
+                        <h3>@cat.Nome</h3>
+                        <span class="btn" style="background:@cat.Cor;border-color:@cat.Cor">Ver Produtos</span>
+                    </a>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- PRODUTOS EM DESTAQUE -->
+<section class="container">
+    <div class="section-header">
+        <h2 class="section-titulo">Produtos em Destaque</h2>
+        <a asp-controller="Home" asp-action="Catalogo" class="btn btn-outline">Ver Todos</a>
+    </div>
+
+    @if (Model.ProdutosDestaque.Any())
+    {
+        <div class="produtos-grid">
+            @foreach (ProdutoDto prod in Model.ProdutosDestaque)
+            {
+                <div class="produto-card">
+                    @if (!string.IsNullOrEmpty(prod.CategoriaNome))
+                    {
+                        <div class="produto-marca-badge" style="background:rgba(0,255,0,0.15);color:var(--verde-neon)">@prod.CategoriaNome</div>
+                    }
+                    @if (!string.IsNullOrEmpty(prod.Foto))
+                    {
+                        <img src="@prod.Foto" alt="@prod.Nome" class="produto-imagem" />
+                    }
+                    else
+                    {
+                        <div class="produto-imagem-placeholder">📱</div>
+                    }
+                    <div class="produto-info">
+                        <h3 class="produto-nome">@prod.Nome</h3>
+                        @if (!string.IsNullOrEmpty(prod.Descricao))
+                        {
+                            <p class="produto-desc">@(prod.Descricao.Length > 80 ? prod.Descricao.Substring(0, 80) + "..." : prod.Descricao)</p>
+                        }
+                        <div class="produto-preco">
+                            <span class="preco-atual">R$ @prod.ValorVenda.ToString("N2")</span>
+                        </div>
+                        <div class="produto-estoque @(prod.Qtde > 0 ? "em-estoque" : "sem-estoque")">
+                            @(prod.Qtde > 0 ? $"✅ {prod.Qtde} em estoque" : "❌ Sem estoque")
+                        </div>
+                        <div class="produto-acoes">
+                            <a asp-controller="Home" asp-action="Produto" asp-route-id="@prod.Id" class="btn">Ver Detalhes</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <p>📦 Nenhum produto em destaque no momento.</p>
+            <a asp-controller="Home" asp-action="Catalogo" class="btn">Ver Catálogo Completo</a>
+        </div>
+    }
+</section>
+
+<!-- BANNER CONSERTO -->
+<section class="conserto-banner">
+    <div class="container">
+        <div class="conserto-content">
+            <div class="conserto-texto">
+                <h2>🔧 Serviços de Conserto</h2>
+                <p>Tela quebrada? Bateria fraca? Câmera com defeito?<br />Nossa equipe especializada resolve qualquer problema no seu celular.</p>
+                <ul class="conserto-lista">
+                    <li>✅ Troca de tela (Apple e Xiaomi)</li>
+                    <li>✅ Substituição de bateria</li>
+                    <li>✅ Reparo de câmera</li>
+                    <li>✅ Desbloqueio e formatação</li>
+                </ul>
+                <a asp-controller="Home" asp-action="Conserto" class="btn">Ver Todos os Serviços</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section class="container">
+    <div class="localizacao-section">
+        <h2 class="section-titulo">📍 Nossa Loja</h2>
+        <p class="section-desc">Venha nos visitar! Estamos localizados no coração de São Paulo.</p>
+        <div class="localizacao-info">
+            <div class="info-item"><span>📍</span><span>Rua das Tecnologias, 123 - São Paulo, SP</span></div>
+            <div class="info-item"><span>🕐</span><span>Seg-Sex: 9h às 18h | Sáb: 9h às 14h</span></div>
+            <div class="info-item"><span>📞</span><span>(11) 9999-8888</span></div>
+        </div>
+        <a asp-controller="Home" asp-action="Mapa" class="btn">Ver no Mapa</a>
+    </div>
+</section>

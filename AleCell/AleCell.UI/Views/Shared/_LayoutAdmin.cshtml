@@ -1,0 +1,67 @@
+@{
+    string activeMenu(string link) => ViewBag.Menu == link ? "ativo" : "";
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALECELL Admin — @ViewData["Title"]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/alecell.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="admin-body">
+
+    <!-- TOPBAR -->
+    <nav class="admin-topbar">
+        <button class="admin-sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">☰</button>
+        <a asp-controller="Admin" asp-action="Index" class="logo">ALECELL</a>
+        <span class="admin-badge">Admin</span>
+        <div class="admin-topbar-right">
+            <partial name="_LoginPartial" />
+        </div>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+        <nav class="admin-nav">
+            <a asp-controller="Admin" asp-action="Index" class="admin-nav-item @activeMenu("Dashboard")">
+                <span class="admin-nav-icon">📊</span>
+                <span class="admin-nav-label">Dashboard</span>
+            </a>
+            <a asp-controller="Produtos" asp-action="Index" class="admin-nav-item @activeMenu("Produtos")">
+                <span class="admin-nav-icon">📱</span>
+                <span class="admin-nav-label">Produtos</span>
+            </a>
+            <a asp-controller="Categorias" asp-action="Index" class="admin-nav-item @activeMenu("Categorias")">
+                <span class="admin-nav-icon">🏷️</span>
+                <span class="admin-nav-label">Categorias</span>
+            </a>
+            <div class="admin-nav-divider"></div>
+            <a asp-controller="Home" asp-action="Index" class="admin-nav-item">
+                <span class="admin-nav-icon">🏪</span>
+                <span class="admin-nav-label">Ver Loja</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main" id="adminMain">
+        @if (TempData["Sucesso"] != null)
+        {
+            <div class="alert alert-sucesso">✅ @TempData["Sucesso"]</div>
+        }
+        @if (TempData["Erro"] != null)
+        {
+            <div class="alert alert-erro">⚠️ @TempData["Erro"]</div>
+        }
+        @RenderBody()
+    </main>
+
+    <script src="~/js/alecell.js" asp-append-version="true"></script>
+    <script src="~/js/admin.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
